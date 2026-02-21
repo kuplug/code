@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="Description" content="DonatJS by Wawan Sismadi">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+<meta http-equiv="Cache-control" content="public" max-age="31536000">
+<meta http-equiv="Cache-Control" content="max-age=1209600">
+
+
+<!-- <link rel="manifest" href="https://donat.id/pwa/manifest.json"> -->
+
+<!-- Add to home screen for Safari on iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DonatJS UKM">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="apple-touch-icon" href="https://donat.id/pwa/icons/icon-152x152.png">
+
+<!-- Windows related -->
+<meta name="msapplication-TileImage" content="pwa/icons/icon-144x144.png">
+<meta name="msapplication-TileColor" content="#386CC1">
+<meta name="theme-color" content="#164391">
+
+<meta property="og:title" content="UKM"/>
+<meta property="og:image" content="https://donat.id/app/ukm/donat-ukm.png"/>
+<meta property="og:description" content="Usaha Kecil Menengah"/>
+<meta property="og:url" content="https://donat.id/app/ukm"/>
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<!-- TYPE BELOW IS PROBABLY: "website" or "article" or look on https://ogp.me/#types -->
+<meta property="og:type" content="website"/>
+
+<title>Wawan Sismadi</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path id='pathws' d='M2 7 4 6 4 16 12 20 18 17 10 13 10 10 12 11 12 12 22 17 12 22 2 17 2 7M6 5 8 4 8 14 14 17 12 18 6 15 6 5M10 3 12 2 22 7 22 10 20 9 20 8 12 4 12 7 22 12 22 15 20 14 20 13 10 8 10 3' /></svg>" type="image/svg+xml">
+
+
+
+<link rel="stylesheet" type="text/css" href="/al/svg/style.css" >
+
+<link rel="stylesheet" type="text/css" href="/al/donat/donat.css" >
+<link rel="stylesheet" type="text/css" href="/al/donat/tabs.css" >
+
+<link rel="stylesheet" type="text/css" href="/al/ui/login.css" >
+
+<link rel="stylesheet" type="text/css" href="/al/templates/style.css">
+<link rel="stylesheet" type="text/css" href="/al/templates/parallax.css">
+<!-- <link id="main-style" rel="stylesheet" type="text/css" href="/al/templates/style-sismadi.css"> -->
+
+<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+
+
+<div id="modal" class="hide depan"></div>
+<div id="bawah"  class="toast hide" > info </div>
+
+<div id="menu" class="menu" tabindex="0" >
+<div class="sidebar-header">
+<div class="logo hide">
+<img data-src="ws/100" alt="Donat">
+</div>
+<p>Wawan Sismadi</p>
+</div>
+
+
+<ul id='leftmenu'>
+<li data-info="web/page/home"> <img data-src="house/32x32" alt="Donat"> Home</li>
+<li data-info="web/page/dashboard" class="item" ><img data-src="menu/32x32" alt="Donat"> Solutions</li>
+<li data-info="web/page/profile"> <img data-src="user/32x32" alt="Donat"> Resume</li>
+</ul>
+
+<div class="sidebar-footer">
+© 2026 Wawan Sismadi<br>
+Web Developer
+</div>
+</div>
+
+<div id="panel-container"></div>
+<div id="main" class="main">
+<div id="header" class="header" ></div>
+<div id="topmenu" class="topmenu sticky-top"> topmenu </div>
+
+<main><div id="content" class="content" ></div></main>
+
+<div id="json-sidepanel" class="sidepanel shadow">
+    <div class="sidepanel-header">
+        <h3>JSON Live Editor</h3>
+        <button onclick="toggleSidepanel()">×</button>
+    </div>
+    <textarea id="json-input" placeholder="Paste JSON anda di sini..."></textarea>
+    <div class="sidepanel-footer">
+        <button onclick="applyJSON()" class="button-primary">Apply Changes</button>
+        <p id="json-status"></p>
+    </div>
+</div>
+
+<div class="floating-btn" onclick="toggleSidepanel()">
+    <img data-src="code/24x24/white">
+</div>
+
+
+
+<div id="footer" class="footer" >Made with <img data-src="donat/32x32" alt="Donat"> by donat.id</div>
+</div>
+
+<script type="text/javascript" src="config.js"></script>
+
+<script type="text/javascript" src="/al/donat/donat.js"></script>
+<script type="text/javascript" src="/al/donat/tabs.js"></script>
+
+<script type="text/javascript" src="/al/ui/script.js"></script>
+
+<script type="text/javascript" src="/al/svg/script.js"></script>
+
+
+<script type="text/javascript" src="/al/ui/login.js"></script>
+<script type="text/javascript" src="/al/ui/app.js"></script>
+
+<script type="text/javascript" src="/al/ui/web.js"></script>
+
+<script type="text/javascript" src="script.js"></script>
+
+
+<script type="text/javascript" >
+
+const leftMenu = d.gebi('leftmenu');
+// menu=['home','dashboard','profile']''
+
+leftMenu.addEventListener('click', (event) => {
+    const li = event.target.closest('li');
+    if (li && leftMenu.contains(li)) {
+        const targetPath = li.getAttribute('data-info');
+        navigate(`${targetPath}`);
+    }
+});
+
+window.addEventListener('popstate', () => {
+    // Panggil kembali render page saat URL berubah
+    const currentPath = window.location.search; // misal: ?lms/web/page/profile/ID
+    ui.renderPage(currentPath);
+});
+
+</script>
+
+<script>
+    // 1. Memuat gabungan data JSON (data1.json, data2.json, dll)
+    // loadSVGLibraries(['data1.json', 'data2.json']);
+    loadSVGLibraries(['/al/svg/data.json']);
+
+    // 2. Menambah icon path tunggal secara manual via JS
+    addIcon('custom-star', "M 12 2 L 15 9 L 22 9 L 16 14 L 18 21 L 12 17 L 6 21 L 8 14 L 2 9 L 9 9 Z");
+
+    // 3. Menambah icon jamak (composite) secara manual via JS
+    addIcon('double-box', {
+        viewBox: "0 0 24 24",
+        layers: [
+            { path: "M 2 2 L 10 2 L 10 10 L 2 10 Z", pos: "0,0", fill: "#3498db" },
+            { path: "M 2 2 L 10 2 L 10 10 L 2 10 Z", pos: "12,12", main: true }
+        ]
+    });
+</script>
+<script>
+
+
+</script>
+
+
+
+</body>
+</html>

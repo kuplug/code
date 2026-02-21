@@ -1,0 +1,65 @@
+.tabs {
+    margin: 20px 0 0 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+}
+
+.tabs li {
+    display: inline-block;
+    cursor: pointer;
+    color: #3a5ea7;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.tabs li:first-child {
+    margin-left: 10px;
+}
+
+/* Styling Active Tab mengacu pada tabs.js */
+.tabs li.active-tab {
+    border-top: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid white;
+    background: white;
+    position: relative;
+    color: black;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: -1px; /* Menutupi border-bottom .tabs */
+    z-index: 2;
+}
+
+/* Konten Tab */
+.tabs-content {
+    margin: 0;
+    padding: 20px;
+    list-style: none;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    min-height: 200px;
+}
+
+.tabs-content li {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tabs-content li.active-content {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.artikel {
+    word-wrap: break-word;
+    padding: 16px; /* Mengacu pada .artikel di donat.css */
+}
